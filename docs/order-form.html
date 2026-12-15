@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Order Form | Quillmark</title>
+<meta name="description" content="Fields of the order form, a completed example, rejection reasons and the provisioning flow.">
+<meta property="og:title" content="Partner Order Form | Quillmark">
+<meta property="og:description" content="Fields of the order form, a completed example, rejection reasons and the provisioning flow.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Partner Order Form</h1><p class="lead-dark">Fields of the order form, a completed example, rejection reasons and the provisioning flow.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html" class="active">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Use the Partner Order Form for every new customer account. Download the fillable PDF from the partner portal (Resources → Forms, current version <code>POF-2026-09</code>) and email it to partnerdesk@quillmark.example, or complete the same fields in the portal under Orders → New order. One form creates one customer account with its subscription.</p>
+<h3>Form fields</h3>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>Field</th><th>Required</th><th>Notes</th></tr></thead><tbody><tr><td>A. Partner</td><td>Partner ID</td><td>yes</td><td>Format <code>QP-</code> followed by 5 digits</td></tr><tr><td>A. Partner</td><td>Partner order reference / PO number</td><td>yes</td><td>Printed on the invoice line for this customer</td></tr><tr><td>A. Partner</td><td>Order contact name and email</td><td>yes</td><td>Receives the acknowledgement and confirmation</td></tr><tr><td>B. Customer</td><td>Legal company name</td><td>yes</td><td>As it should appear in the account</td></tr><tr><td>B. Customer</td><td>Customer reference</td><td>no</td><td>Your own account ID for the customer, printed on the invoice</td></tr><tr><td>B. Customer</td><td>Address and country</td><td>yes</td><td>Country as ISO 3166-1 alpha-2</td></tr><tr><td>B. Customer</td><td>Tax ID</td><td>no</td><td>VAT, GST or EIN</td></tr><tr><td>B. Customer</td><td>Primary email domain</td><td>yes</td><td>Must not belong to another Quillmark account</td></tr><tr><td>B. Customer</td><td>Data region</td><td>yes</td><td><code>US</code>, <code>EU</code> or <code>AU</code>; cannot be changed later</td></tr><tr><td>C. Administrator</td><td>First name, last name, email, phone</td><td>yes</td><td>Receives the invite to activate the account</td></tr><tr><td>D. Products</td><td>SKU and quantity per line</td><td>yes</td><td>Users for eSign, Forms and Contract Vault; packs for Identity Verification</td></tr><tr><td>D. Products</td><td>Subscription</td><td>yes</td><td>Monthly or Annual</td></tr><tr><td>D. Products</td><td>Billing option</td><td>yes for Annual</td><td>Upfront or Monthly</td></tr><tr><td>D. Products</td><td>Requested start date</td><td>no</td><td>Default: the provisioning date. At most 60 days ahead</td></tr><tr><td>D. Products</td><td>Envelope overage</td><td>no</td><td>Allowed (default) or Blocked at allowance</td></tr><tr><td>E. Authorisation</td><td>Partner signatory name, title, date and signature</td><td>yes</td><td>Signed electronically in Quillmark or by hand</td></tr></tbody></table></div>
+<h3>Completed example</h3>
+<pre class="code" data-lang="text"><code>PARTNER ORDER FORM  POF-2026-09
+A. Partner        QP-40218  Calder Document Solutions Ltd
+                  PO: CDS-PO-7731   Contact: Morgan Diaz, orders@calderdocs.example
+B. Customer       Brightwater Clinics LLC   Ref: ACC-3000
+                  210 Market Street, Boise, ID 83702, US   EIN 84-0000000
+                  Domain: brightwaterclinics.example   Data region: US
+C. Administrator  Avery Cole, avery.cole@brightwaterclinics.example, +1 208 555 0100
+D. Products       Subscription: Annual   Billing: Monthly   Start: 2026-11-02
+                  QM-ES-BUS   x 12 users
+                  QM-CV       x 12 users
+                  QM-IDV-50   x 1 pack
+                  Envelope overage: Allowed
+E. Authorisation  Morgan Diaz, Sales Director, 2026-10-28, signed</code></pre>
+<h3>Provisioning flow</h3>
+<ol><li>Submit the form by email or in the portal.</li><li>The partner desk acknowledges it with a case number (for example <code>ORD-2026-18452</code>) within 4 business hours, or returns it with the rejection reasons below within 1 business day.</li><li>Quillmark creates the account and its subscription within 2 business days of the acknowledgement, on the requested start date if later.</li><li>The administrator receives an email invite to set a password and activate the account. The invite is valid for 14 days and can be resent by the partner desk.</li><li>The order contact receives a confirmation with the Quillmark account ID, subscription start and end dates, products and quantities.</li><li>Charges start on the subscription start date and appear on the next monthly partner invoice.</li></ol>
+<pre class="code" data-lang="text"><code>Subject: [ORD-2026-18452] Account provisioned: Brightwater Clinics LLC
+
+Account ID:     QA-552019
+Customer ref:   ACC-3000
+Subscription:   Annual, billed monthly
+Start date:     2026-11-02    Renewal date: 2027-11-02
+Cancel notice:  by 2027-10-03 (30 days before renewal)
+Products:       QM-ES-BUS x 12, QM-CV x 12, QM-IDV-50 x 1
+Envelopes:      1,200 per month included, overage allowed
+Admin invite:   sent to avery.cole@brightwaterclinics.example</code></pre>
+<h3>Rejection reasons</h3>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Reason</th><th>What to do</th></tr></thead><tbody><tr><td><code>R01</code></td><td>A required field is missing or unreadable</td><td>Complete the field and resubmit with the same case number</td></tr><tr><td><code>R02</code></td><td>Quantity below the edition minimum</td><td>Increase the quantity or choose another edition</td></tr><tr><td><code>R03</code></td><td>Forms or an add-on ordered without eSign Business or Enterprise</td><td>Add or change the eSign line</td></tr><tr><td><code>R04</code></td><td>Contract Vault quantity differs from the eSign users</td><td>Align the quantities</td></tr><tr><td><code>R05</code></td><td>The domain belongs to an existing Quillmark account</td><td>Request a transfer of the account to you (form <code>ATR-2026</code>) instead of a new order</td></tr><tr><td><code>R06</code></td><td>Partner account on credit hold</td><td>Contact partnerbilling@quillmark.example</td></tr><tr><td><code>R07</code></td><td>Form not signed or older than version <code>POF-2026-01</code></td><td>Use the current form and sign it</td></tr></tbody></table></div><nav class="docs-pager"><a href="product-codes.html">← Product codes and order rules</a><a href="license-changes.html">License change requests →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

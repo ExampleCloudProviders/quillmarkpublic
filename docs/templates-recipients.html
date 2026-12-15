@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates, recipients and embedded signing | Quillmark</title>
+<meta name="description" content="Send from templates, correct recipients and sign inside your own app.">
+<meta property="og:title" content="Templates, recipients and embedded signing | Quillmark">
+<meta property="og:description" content="Send from templates, correct recipients and sign inside your own app.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Templates, recipients and embedded signing</h1><p class="lead-dark">Send from templates, correct recipients and sign inside your own app.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html" class="active">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><div class="endpoint" id="get-templates">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/templates</code></div>
+<h4>List templates</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>folder</td><td>query</td><td>string</td><td>no</td><td>Folder ID</td></tr><tr><td>search</td><td>query</td><td>string</td><td>no</td><td>Name contains</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;tpl_LEASE12&quot;,
+      &quot;name&quot;: &quot;Residential lease 12 months&quot;,
+      &quot;roles&quot;: [
+        &quot;Tenant&quot;,
+        &quot;Landlord&quot;
+      ],
+      &quot;updated_at&quot;: &quot;2026-10-14T08:00:00Z&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="post-envelopes">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes</code></div>
+<h4>Create an envelope from a template</h4>
+<p>Map each template role to a recipient and prefill fields by their label.</p>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;template_id&quot;: &quot;tpl_LEASE12&quot;,
+  &quot;subject&quot;: &quot;Your lease for Unit 4B&quot;,
+  &quot;roles&quot;: [
+    {
+      &quot;role&quot;: &quot;Tenant&quot;,
+      &quot;name&quot;: &quot;Jordan Lee&quot;,
+      &quot;email&quot;: &quot;jordan.lee@mail.example&quot;
+    },
+    {
+      &quot;role&quot;: &quot;Landlord&quot;,
+      &quot;name&quot;: &quot;Renata Szabo&quot;,
+      &quot;email&quot;: &quot;renata@harrowgate.example&quot;
+    }
+  ],
+  &quot;prefill&quot;: {
+    &quot;monthly_rent&quot;: &quot;1,850.00&quot;,
+    &quot;start_date&quot;: &quot;2026-12-01&quot;
+  },
+  &quot;status&quot;: &quot;sent&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;env_4KD9ZT&quot;,
+  &quot;status&quot;: &quot;sent&quot;,
+  &quot;template_id&quot;: &quot;tpl_LEASE12&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-envelopes-id-recipients">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/envelopes/{id}/recipients</code></div>
+<h4>List recipients</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;rcp_A1&quot;,
+      &quot;name&quot;: &quot;Jordan Lee&quot;,
+      &quot;email&quot;: &quot;jordan.lee@mail.example&quot;,
+      &quot;role&quot;: &quot;signer&quot;,
+      &quot;routing_order&quot;: 1,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;signed_at&quot;: &quot;2026-11-05T12:20:03Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;rcp_A2&quot;,
+      &quot;name&quot;: &quot;Renata Szabo&quot;,
+      &quot;email&quot;: &quot;renata@harrowgate.example&quot;,
+      &quot;role&quot;: &quot;signer&quot;,
+      &quot;routing_order&quot;: 2,
+      &quot;status&quot;: &quot;delivered&quot;
+    }
+  ]
+}</code></pre>
+</div>
+<div class="endpoint" id="patch-envelopes-id-recipients-recipient-id">
+<div class="endpoint-head"><span class="method method-patch">PATCH</span><code class="path">/envelopes/{id}/recipients/{recipient_id}</code></div>
+<h4>Correct a recipient</h4>
+<p>Changes the name, email or phone of a recipient who has not finished. The recipient receives a new link.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td>string</td><td>no</td><td>New name</td></tr><tr><td>email</td><td>string</td><td>no</td><td>New email</td></tr></tbody></table></div>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>recipient_completed</td><td>The recipient has already signed</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="post-envelopes-id-recipients-recipient-id-resend">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes/{id}/recipients/{recipient_id}/resend</code></div>
+<h4>Resend the notification</h4>
+</div>
+<div class="endpoint" id="post-envelopes-id-recipients-recipient-id-signing-session">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes/{id}/recipients/{recipient_id}/signing-session</code></div>
+<h4>Create an embedded signing session</h4>
+<p>Returns a one-time URL to open the signing experience in your app (iframe or new window). The recipient must have been created with <code>&quot;embedded&quot;: true</code>. Requires the <code>signing</code> scope.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>return_url</td><td>string</td><td>yes</td><td>Where the signer is sent afterwards, with <code>event=signed</code>, <code>declined</code> or <code>cancelled</code></td></tr><tr><td>frame_ancestors</td><td>array</td><td>no</td><td>Origins allowed to frame the session</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;return_url&quot;: &quot;https://app.example/signed&quot;,
+  &quot;frame_ancestors&quot;: [
+    &quot;https://app.example&quot;
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;url&quot;: &quot;https://sign.quillmark.example/s/one-time-session&quot;,
+  &quot;expires_at&quot;: &quot;2026-11-05T10:07:12Z&quot;
+}</code></pre>
+</div><nav class="docs-pager"><a href="envelopes.html">← Envelopes and documents</a><a href="webhooks.html">Webhooks →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

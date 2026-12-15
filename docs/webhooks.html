@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks | Quillmark</title>
+<meta name="description" content="Envelope and recipient events pushed to your endpoint.">
+<meta property="og:title" content="Webhooks | Quillmark">
+<meta property="og:description" content="Envelope and recipient events pushed to your endpoint.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Webhooks</h1><p class="lead-dark">Envelope and recipient events pushed to your endpoint.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html" class="active">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Register an HTTPS endpoint to receive events for the envelopes of the account. Each delivery carries an <code>X-Quillmark-Signature</code> header: the HMAC-SHA256 of the raw body with the endpoint secret. Respond with <code>2xx</code> within 10 seconds; failed deliveries are retried with exponential backoff for 48 hours.</p>
+<div class="endpoint" id="post-webhooks">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/webhooks</code></div>
+<h4>Register an endpoint</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>url</td><td>string</td><td>yes</td><td>HTTPS URL</td></tr><tr><td>events</td><td>array</td><td>yes</td><td>Event types, or <code>*</code></td></tr><tr><td>include_documents</td><td>boolean</td><td>no</td><td>Attach the signed PDF to <code>envelope.completed</code> (base64)</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;url&quot;: &quot;https://app.example/hooks/quillmark&quot;,
+  &quot;events&quot;: [
+    &quot;envelope.completed&quot;,
+    &quot;recipient.declined&quot;
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;whk_19QF&quot;,
+  &quot;url&quot;: &quot;https://app.example/hooks/quillmark&quot;,
+  &quot;secret&quot;: &quot;YOUR_WEBHOOK_SECRET&quot;,
+  &quot;events&quot;: [
+    &quot;envelope.completed&quot;,
+    &quot;recipient.declined&quot;
+  ]
+}</code></pre>
+</div>
+<div class="endpoint" id="get-webhooks">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/webhooks</code></div>
+<h4>List endpoints</h4>
+</div>
+<div class="endpoint" id="delete-webhooks-id">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/webhooks/{id}</code></div>
+<h4>Delete an endpoint</h4>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Sent when</th></tr></thead><tbody><tr><td><code>envelope.sent</code></td><td>The envelope was sent</td></tr><tr><td><code>envelope.delivered</code></td><td>A recipient opened the envelope</td></tr><tr><td><code>recipient.signed</code></td><td>A recipient finished signing</td></tr><tr><td><code>recipient.declined</code></td><td>A recipient declined</td></tr><tr><td><code>recipient.id_verification_failed</code></td><td>A recipient failed identity verification</td></tr><tr><td><code>envelope.completed</code></td><td>Every recipient finished; documents sealed</td></tr><tr><td><code>envelope.voided</code></td><td>The sender voided the envelope</td></tr><tr><td><code>envelope.expired</code></td><td>The envelope expired</td></tr></tbody></table></div>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;evt_0P2M&quot;,
+  &quot;type&quot;: &quot;envelope.completed&quot;,
+  &quot;created_at&quot;: &quot;2026-11-05T14:43:51Z&quot;,
+  &quot;data&quot;: {&quot;envelope_id&quot;: &quot;env_4KD81Q&quot;, &quot;account_id&quot;: &quot;QA-552019&quot;, &quot;metadata&quot;: {&quot;crm_deal_id&quot;: &quot;D-10442&quot;}}
+}</code></pre>
+<p>There are no account, subscription, license or billing events: those are handled by the partner desk and the partner invoice (Part 1).</p><nav class="docs-pager"><a href="templates-recipients.html">← Templates, recipients and embedded signing</a><span></span></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner invoice | Quillmark</title>
+<meta name="description" content="The monthly PDF invoice with a line per customer, its columns and an example.">
+<meta property="og:title" content="Partner invoice | Quillmark">
+<meta property="og:description" content="The monthly PDF invoice with a line per customer, its columns and an example.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Partner invoice</h1><p class="lead-dark">The monthly PDF invoice with a line per customer, its columns and an example.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html" class="active">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Quillmark invoices each partner once a month for all its customers. The invoice is a PDF, issued on the third business day of the month, sent to the partner&#x27;s billing contact and available in the partner portal under Billing. It is in the partner&#x27;s contract currency (USD, EUR or AUD) and due within 30 days.</p>
+<h3>What an invoice covers</h3>
+<ul><li>Recurring charges for the current month for monthly-billed subscriptions.</li><li>Upfront charges for annual subscriptions billed upfront that start or renew during the month.</li><li>Prorated charges for seat increases, upgrades and add-ons processed during the previous month.</li><li>Envelope overage of the previous calendar month, in arrears.</li></ul>
+<h3>Invoice lines</h3>
+<p>The invoice has <strong>one line per customer account</strong>. A customer schedule on the following pages breaks each line down by SKU.</p>
+<div class="table-wrap"><table><thead><tr><th>Column</th><th>Content</th></tr></thead><tbody><tr><td>Customer</td><td>Customer legal name and your customer reference</td></tr><tr><td>Account ID</td><td>Quillmark account ID (<code>QA-</code> number)</td></tr><tr><td>Partner PO</td><td>PO number of the order or of the latest change request</td></tr><tr><td>Period</td><td>Service period of the recurring charges</td></tr><tr><td>Recurring</td><td>Subscription and add-on charges at partner price</td></tr><tr><td>Prorations</td><td>Prorated charges for changes during the previous month</td></tr><tr><td>Overage</td><td>Envelopes above the allowance in the previous month, and their amount</td></tr><tr><td>Total</td><td>Line total before tax</td></tr></tbody></table></div>
+<h3>Example</h3>
+<pre class="code" data-lang="text"><code>QUILLMARK SOFTWARE, INC.            INVOICE QMI-2026-11-0418
+Partner: QP-40218 Calder Document Solutions Ltd     Date: 2026-11-04   Due: 2026-12-04   Currency: USD
+
+Customer (ref)                Account    Partner PO   Period                  Recurring  Prorations  Overage            Total
+Brightwater Clinics (ACC-3000) QA-552019  CDS-PO-7731  2026-11-02..2026-12-01    467.20        0.00  0 env       0.00    467.20
+Kestrel Logistics (ACC-2871)   QA-548811  CDS-PO-7410  2026-11-01..2026-11-30  1,040.00        0.00  212 env  186.56  1,226.56
+Fenwick &amp; Lowe (ACC-2650)      QA-540073  CDS-PO-6994  2026-11-01..2026-11-30    115.20        0.00  0 env       0.00    115.20
+                                                                                                     Subtotal  1,808.96
+                                                                                                     Tax           0.00
+                                                                                                     Total     1,808.96
+
+Customer schedule, QA-552019 Brightwater Clinics
+  QM-ES-BUS  12 users  Annual, billed monthly  $23.20  278.40
+  QM-CV      12 users  Annual, billed monthly   $6.40   76.80
+  QM-IDV-50   1 pack   Annual, billed monthly $112.00  112.00
+  ...</code></pre>
+<p>Envelope usage per customer is shown in the Overage column. Customer administrators see their own envelope usage in the admin console under Account → Usage. Quillmark does not provide invoices or usage in a machine-readable file.</p>
+<h3>Disputes and credits</h3>
+<p>Raise disputes with partnerbilling@quillmark.example within 60 days of the invoice date, quoting the invoice number and account ID. Approved credits appear as a separate credit note.</p><nav class="docs-pager"><a href="license-changes.html">← License change requests</a><a href="esign-api.html">Part 2: eSignature API overview →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

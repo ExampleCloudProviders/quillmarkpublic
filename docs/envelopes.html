@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelopes and documents | Quillmark</title>
+<meta name="description" content="Create, send, track and void envelopes, and download signed documents.">
+<meta property="og:title" content="Envelopes and documents | Quillmark">
+<meta property="og:description" content="Create, send, track and void envelopes, and download signed documents.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Envelopes and documents</h1><p class="lead-dark">Create, send, track and void envelopes, and download signed documents.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html" class="active">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>An envelope holds one or more documents, the recipients and the fields they complete. It is counted against the account&#x27;s envelope allowance when it is sent, not when it is created as a draft.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>draft</code></td><td>Created, not sent; can be changed</td></tr><tr><td><code>sent</code></td><td>Sent to the first recipients</td></tr><tr><td><code>delivered</code></td><td>Opened by at least one recipient</td></tr><tr><td><code>completed</code></td><td>Every recipient has finished; documents sealed</td></tr><tr><td><code>declined</code></td><td>A recipient declined to sign</td></tr><tr><td><code>voided</code></td><td>Cancelled by the sender</td></tr><tr><td><code>expired</code></td><td>Not completed before the expiry date</td></tr></tbody></table></div>
+<div class="endpoint" id="post-envelopes">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes</code></div>
+<h4>Create an envelope</h4>
+<p>Creates a draft, or sends it immediately with <code>&quot;status&quot;: &quot;sent&quot;</code>. Fields can be placed by coordinates or by anchor text found in the document.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>subject</td><td>string</td><td>yes</td><td>Email subject</td></tr><tr><td>message</td><td>string</td><td>no</td><td>Email message</td></tr><tr><td>documents</td><td>array</td><td>yes, unless template_id</td><td><code>name</code>, <code>file_base64</code>, <code>order</code></td></tr><tr><td>recipients</td><td>array</td><td>yes</td><td><code>name</code>, <code>email</code>, <code>role</code> (<code>signer</code>, <code>approver</code>, <code>cc</code>), <code>routing_order</code>, <code>fields</code>, <code>require_id_verification</code></td></tr><tr><td>template_id</td><td>string</td><td>no</td><td>Create from a template instead of documents</td></tr><tr><td>status</td><td>string</td><td>no</td><td><code>draft</code> (default) or <code>sent</code></td></tr><tr><td>expires_in_days</td><td>integer</td><td>no</td><td>1 to 120; default from the account settings</td></tr><tr><td>metadata</td><td>object</td><td>no</td><td>Your own keys, returned in webhooks</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;subject&quot;: &quot;Lease agreement, Unit 4B&quot;,
+  &quot;documents&quot;: [
+    {
+      &quot;name&quot;: &quot;Lease.pdf&quot;,
+      &quot;file_base64&quot;: &quot;JVBERi0xLjcK...&quot;,
+      &quot;order&quot;: 1
+    }
+  ],
+  &quot;recipients&quot;: [
+    {
+      &quot;name&quot;: &quot;Jordan Lee&quot;,
+      &quot;email&quot;: &quot;jordan.lee@mail.example&quot;,
+      &quot;role&quot;: &quot;signer&quot;,
+      &quot;routing_order&quot;: 1,
+      &quot;fields&quot;: [
+        {
+          &quot;type&quot;: &quot;signature&quot;,
+          &quot;anchor&quot;: &quot;/sig1/&quot;
+        },
+        {
+          &quot;type&quot;: &quot;date_signed&quot;,
+          &quot;anchor&quot;: &quot;/date1/&quot;
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Renata Szabo&quot;,
+      &quot;email&quot;: &quot;renata@harrowgate.example&quot;,
+      &quot;role&quot;: &quot;signer&quot;,
+      &quot;routing_order&quot;: 2,
+      &quot;fields&quot;: [
+        {
+          &quot;type&quot;: &quot;signature&quot;,
+          &quot;anchor&quot;: &quot;/sig2/&quot;
+        }
+      ]
+    }
+  ],
+  &quot;status&quot;: &quot;sent&quot;,
+  &quot;metadata&quot;: {
+    &quot;crm_deal_id&quot;: &quot;D-10442&quot;
+  }
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;env_4KD81Q&quot;,
+  &quot;status&quot;: &quot;sent&quot;,
+  &quot;subject&quot;: &quot;Lease agreement, Unit 4B&quot;,
+  &quot;created_at&quot;: &quot;2026-11-05T10:02:11Z&quot;,
+  &quot;sent_at&quot;: &quot;2026-11-05T10:02:12Z&quot;,
+  &quot;expires_at&quot;: &quot;2027-01-04T10:02:12Z&quot;,
+  &quot;recipients&quot;: [
+    {
+      &quot;id&quot;: &quot;rcp_A1&quot;,
+      &quot;email&quot;: &quot;jordan.lee@mail.example&quot;,
+      &quot;status&quot;: &quot;sent&quot;
+    },
+    {
+      &quot;id&quot;: &quot;rcp_A2&quot;,
+      &quot;email&quot;: &quot;renata@harrowgate.example&quot;,
+      &quot;status&quot;: &quot;created&quot;
+    }
+  ]
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>422</td><td>envelope_allowance_reached</td><td>Allowance used and overage blocked by the administrator</td></tr><tr><td>422</td><td>feature_not_in_edition</td><td>For example <code>require_id_verification</code> without Identity Verification checks left</td></tr><tr><td>400</td><td>document_unreadable</td><td>A document could not be converted</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-envelopes">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/envelopes</code></div>
+<h4>List envelopes</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>status</td><td>query</td><td>string</td><td>no</td><td>Filter by status</td></tr><tr><td>from_date</td><td>query</td><td>string</td><td>no</td><td>Changed on or after this date</td></tr><tr><td>sender</td><td>query</td><td>string</td><td>no</td><td>Sender email; administrators only</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;env_4KD81Q&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;subject&quot;: &quot;Lease agreement, Unit 4B&quot;,
+      &quot;completed_at&quot;: &quot;2026-11-05T14:43:50Z&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-envelopes-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/envelopes/{id}</code></div>
+<h4>Get an envelope</h4>
+<p>Returns the envelope with documents, recipients, their status and the audit events.</p>
+</div>
+<div class="endpoint" id="post-envelopes-id-send">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes/{id}/send</code></div>
+<h4>Send a draft</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;env_4KD81Q&quot;,
+  &quot;status&quot;: &quot;sent&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>not_a_draft</td><td>Only drafts can be sent</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="post-envelopes-id-void">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/envelopes/{id}/void</code></div>
+<h4>Void an envelope</h4>
+<p>Cancels an envelope that is not completed. Recipients are notified. A sent envelope still counts against the allowance.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>reason</td><td>string</td><td>yes</td><td>Shown to recipients</td></tr></tbody></table></div>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>envelope_completed</td><td>Completed envelopes cannot be voided</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-envelopes-id-documents-document-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/envelopes/{id}/documents/{document_id}</code></div>
+<h4>Download a document</h4>
+<p>Returns the PDF (<code>application/pdf</code>). Use <code>combined</code> as <code>document_id</code> to get all documents in one PDF, and <code>certificate</code> to get the certificate of completion.</p>
+</div><nav class="docs-pager"><a href="esign-authentication.html">← Authentication</a><a href="templates-recipients.html">Templates, recipients and embedded signing →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

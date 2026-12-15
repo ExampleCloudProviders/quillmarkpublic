@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>License change requests | Quillmark</title>
+<meta name="description" content="Seat, edition, add-on and subscription changes and cancellations, with effective dates and proration.">
+<meta property="og:title" content="License change requests | Quillmark">
+<meta property="og:description" content="Seat, edition, add-on and subscription changes and cancellations, with effective dates and proration.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>License change requests</h1><p class="lead-dark">Seat, edition, add-on and subscription changes and cancellations, with effective dates and proration.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html" class="active">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Every change to an existing customer account is a license change request (LCR). Submit it in the partner portal under Orders → License change, or by email to partnerdesk@quillmark.example with the subject <code>LCR &lt;account ID&gt; &lt;change type&gt;</code>. One request can contain several changes for the same account. The partner desk processes it within 2 business days of the acknowledgement.</p>
+<h3>Request fields</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Required</th><th>Notes</th></tr></thead><tbody><tr><td>Partner ID</td><td>yes</td><td><code>QP-</code> number</td></tr><tr><td>Quillmark account ID</td><td>yes</td><td><code>QA-</code> number from the provisioning confirmation</td></tr><tr><td>Customer name</td><td>yes</td><td>To double-check the account</td></tr><tr><td>Change type</td><td>yes</td><td>See the table below</td></tr><tr><td>SKU and new quantity</td><td>yes for seat, edition and add-on changes</td><td>The new total, not the difference</td></tr><tr><td>Requested effective date</td><td>no</td><td>Default: as soon as allowed by the rules below</td></tr><tr><td>Partner PO number</td><td>yes for increases and additions</td><td>Printed on the invoice</td></tr><tr><td>Reason</td><td>yes for cancellations</td><td>Free text</td></tr></tbody></table></div>
+<h3>Change types</h3>
+<div class="table-wrap"><table><thead><tr><th>Change type</th><th>Effective</th><th>Billing</th></tr></thead><tbody><tr><td>Seat increase</td><td>On processing</td><td>Prorated to the end of the current billing period on the next invoice</td></tr><tr><td>Seat decrease</td><td>At the next renewal (monthly subscriptions: next month)</td><td>New quantity billed from the renewal; request at least 30 days before an annual renewal</td></tr><tr><td>Edition upgrade (Starter → Business → Enterprise)</td><td>On processing</td><td>Prorated difference on the next invoice; the minimum of the new edition applies</td></tr><tr><td>Edition downgrade</td><td>At the next renewal</td><td>New price from the renewal; Forms and add-ons are removed if moving to Starter</td></tr><tr><td>Add Forms, Contract Vault or an Identity Verification pack</td><td>On processing</td><td>Prorated for user add-ons; a full pack charge for the month in which a pack is added</td></tr><tr><td>Remove Forms or an add-on</td><td>At the next renewal (monthly subscriptions: end of month)</td><td>Billing stops from the renewal</td></tr><tr><td>Change monthly to annual</td><td>On the first day of the next month</td><td>New annual term starts that day</td></tr><tr><td>Change annual to monthly, or billing option</td><td>At the next renewal</td><td>From the renewal</td></tr><tr><td>Envelope overage allowed / blocked</td><td>On processing</td><td>No charge</td></tr><tr><td>Cancellation</td><td>End of the current subscription</td><td>Requires 30 days notice before the renewal date; later requests apply at the following renewal</td></tr></tbody></table></div>
+<div class="callout">Seats cannot be reduced during an annual subscription, and fees already invoiced are not refunded. Requests that break an order rule (for example a Business account below 3 users) are returned with the matching rejection code.</div>
+<h3>Example request</h3>
+<pre class="code" data-lang="text"><code>Subject: LCR QA-552019 Seat increase + add-on
+
+Partner ID:       QP-40218
+Account ID:       QA-552019   Brightwater Clinics LLC
+Partner PO:       CDS-PO-7802
+1. Seat increase  QM-ES-BUS  new total 18 users
+2. Seat increase  QM-CV      new total 18 users
+3. Add pack       QM-IDV-50  new total 2 packs
+Effective:        as soon as possible</code></pre>
+<p>The confirmation lists each change with its effective date, the prorated amount where there is one and the next renewal date.</p><nav class="docs-pager"><a href="order-form.html">← Partner Order Form</a><a href="invoicing.html">Partner invoice →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

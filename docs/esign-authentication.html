@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication | Quillmark</title>
+<meta name="description" content="OAuth 2.0 authorization code grant for customer apps, tokens and scopes.">
+<meta property="og:title" content="Authentication | Quillmark">
+<meta property="og:description" content="OAuth 2.0 authorization code grant for customer apps, tokens and scopes.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#047857;--primary-dark:#065f46;--accent:#fcd34d;--ink:#111827;--hero-from:#022c22;--hero-to:#047857;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/contract-vault.html">New: Contract Vault renewal alerts now reach Slack and Teams channels <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Quillmark home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Quillmark Partner Ordering Guide and eSignature API</a></p><h1>Authentication</h1><p class="lead-dark">OAuth 2.0 authorization code grant for customer apps, tokens and scopes.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner guide and API reference</p><a href="index.html">Overview</a><a href="partner-ordering.html">Part 1: Partner ordering overview</a><a href="product-codes.html">Product codes and order rules</a><a href="order-form.html">Partner Order Form</a><a href="license-changes.html">License change requests</a><a href="invoicing.html">Partner invoice</a><a href="esign-api.html">Part 2: eSignature API overview</a><a href="esign-authentication.html" class="active">Authentication</a><a href="envelopes.html">Envelopes and documents</a><a href="templates-recipients.html">Templates, recipients and embedded signing</a><a href="webhooks.html">Webhooks</a><a class="docs-md" href="quillmark-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Apps use the OAuth 2.0 authorization code grant. Register the app in the Quillmark admin console (Settings → Apps and keys) to get a <code>client_id</code> and <code>client_secret</code> and to declare its redirect URIs. A user of the account signs in and consents; the app then calls the API on that user&#x27;s behalf with that user&#x27;s permissions.</p>
+<h3>1. Send the user to the consent page</h3>
+<pre class="code" data-lang="text"><code>GET https://account.quillmark.example/oauth/authorize
+    ?response_type=code
+    &amp;client_id=YOUR_CLIENT_ID
+    &amp;redirect_uri=https://app.example/callback
+    &amp;scope=envelopes.write templates.read webhooks.write
+    &amp;state=RANDOM_STATE</code></pre>
+<p>After consent the user is redirected to <code>redirect_uri</code> with <code>code</code> and <code>state</code>. The code is valid for 5 minutes.</p>
+<div class="endpoint" id="post-oauth-token">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/oauth/token</code></div>
+<h4>2. Exchange the code for tokens</h4>
+<p>Served at <code>https://account.quillmark.example</code>. Access tokens are valid for 1 hour, refresh tokens for 30 days of inactivity.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>grant_type</td><td>string</td><td>yes</td><td><code>authorization_code</code> or <code>refresh_token</code></td></tr><tr><td>code</td><td>string</td><td>for authorization_code</td><td>Code from the redirect</td></tr><tr><td>redirect_uri</td><td>string</td><td>for authorization_code</td><td>Same URI as in the authorize request</td></tr><tr><td>refresh_token</td><td>string</td><td>for refresh_token</td><td>Refresh token</td></tr><tr><td>client_id</td><td>string</td><td>yes</td><td>App client ID</td></tr><tr><td>client_secret</td><td>string</td><td>yes</td><td>App client secret</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;grant_type&quot;: &quot;authorization_code&quot;,
+  &quot;code&quot;: &quot;AUTHORIZATION_CODE&quot;,
+  &quot;redirect_uri&quot;: &quot;https://app.example/callback&quot;,
+  &quot;client_id&quot;: &quot;YOUR_CLIENT_ID&quot;,
+  &quot;client_secret&quot;: &quot;YOUR_CLIENT_SECRET&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;access_token&quot;: &quot;YOUR_ACCESS_TOKEN&quot;,
+  &quot;refresh_token&quot;: &quot;YOUR_REFRESH_TOKEN&quot;,
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 3600,
+  &quot;scope&quot;: &quot;envelopes.write templates.read webhooks.write&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>invalid_grant</td><td>Code expired, already used or issued for another redirect URI</td></tr><tr><td>401</td><td>invalid_client</td><td>Unknown client or wrong secret</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-me">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/me</code></div>
+<h4>Read the signed-in user and account</h4>
+<p>Returns the user the token acts for and the account&#x27;s base URL and region. Call it after sign-in.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;user_id&quot;: &quot;usr_7PQ2&quot;,
+  &quot;email&quot;: &quot;avery.cole@brightwaterclinics.example&quot;,
+  &quot;account_id&quot;: &quot;QA-552019&quot;,
+  &quot;account_name&quot;: &quot;Brightwater Clinics LLC&quot;,
+  &quot;region&quot;: &quot;us&quot;,
+  &quot;base_url&quot;: &quot;https://api.quillmark.example/esign/v2&quot;,
+  &quot;permissions&quot;: [
+    &quot;send&quot;,
+    &quot;manage_templates&quot;
+  ]
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Scope</th><th>Grants</th></tr></thead><tbody><tr><td><code>envelopes.read</code></td><td>Read envelopes, recipients and documents</td></tr><tr><td><code>envelopes.write</code></td><td>Create, send, correct and void envelopes</td></tr><tr><td><code>templates.read</code></td><td>List and read templates</td></tr><tr><td><code>templates.write</code></td><td>Create and change templates</td></tr><tr><td><code>signing</code></td><td>Create embedded signing sessions</td></tr><tr><td><code>webhooks.write</code></td><td>Register webhook endpoints</td></tr></tbody></table></div><nav class="docs-pager"><a href="esign-api.html">← Part 2: eSignature API overview</a><a href="envelopes.html">Envelopes and documents →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--primary)"/><polygon points="22,6 26,10 13,23 8,24 9,19" fill="var(--accent)"/></svg><span class="wordmark">Quillmark</span></a><p>E-signature and agreement workflows for growing teams, sold directly and through partners in 40 countries.</p>
+<p class="small">Quillmark Software, Inc.<br>1700 Lincoln Street, Suite 2200, Denver, CO 80203, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/esign.html">Quillmark eSign</a></li><li><a href="../products/forms.html">Quillmark Forms</a></li><li><a href="../products/identity-verification.html">Quillmark Identity Verification</a></li><li><a href="../products/contract-vault.html">Quillmark Contract Vault</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner guide and API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Quillmark Software, Inc.. All rights reserved.</span><span>quillmark.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
